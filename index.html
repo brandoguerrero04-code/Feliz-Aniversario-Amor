@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti ❤️</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Georgia, serif;
+  background: linear-gradient(145deg, #18050e, #4b102a, #230814);
+  color: #fff0e8;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+header {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.heart {
+  color: #e8a0b5;
+  font-size: 55px;
+  animation: heartbeat 1.5s infinite;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 65px);
+  color: #f5c9d5;
+  font-weight: normal;
+  margin-bottom: 20px;
+}
+
+.subtitle {
+  color: #dfb9a7;
+  font-size: 18px;
+  letter-spacing: 2px;
+}
+
+section {
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 75px 25px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 32px;
+  color: #edb7c7;
+  margin-bottom: 25px;
+  font-weight: normal;
+}
+
+.message {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(238,190,204,0.25);
+  border-radius: 20px;
+  padding: 35px 25px;
+  line-height: 1.9;
+  font-size: 18px;
+  color: #f5dedf;
+  box-shadow: 0 10px 40px rgba(0,0,0,.2);
+}
+
+.divider {
+  color: #d9a2ad;
+  font-size: 24px;
+  letter-spacing: 12px;
+  margin: 20px;
+}
+
+button {
+  background: linear-gradient(135deg, #a94b6b, #d18b9c);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 15px 30px;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 25px;
+  transition: .3s;
+  font-family: Georgia, serif;
+}
+
+button:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 20px #d18b9c;
+}
+
+#secret {
+  display: none;
+  margin-top: 30px;
+  color: #f5c9d5;
+  font-size: 20px;
+  line-height: 1.8;
+  animation: appear 1s;
+}
+
+footer {
+  text-align: center;
+  padding: 50px 20px;
+  color: #c99ba9;
+  font-size: 14px;
+}
+
+.floating-heart {
+  position: fixed;
+  bottom: -30px;
+  color: rgba(240,170,190,.5);
+  pointer-events: none;
+  animation: float 8s linear forwards;
+  z-index: -1;
+}
+
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="heart">♥</div>
+  <h1>Para ti, mi amor</h1>
+  <p class="subtitle">UNA PEQUEÑA HISTORIA DE NOSOTROS</p>
+  <button onclick="document.getElementById('historia').scrollIntoView({behavior:'smooth'})">
+    Descubre lo que preparé ❤️
+  </button>
+</header>
+
+<section id="historia">
+  <h2>Nuestra historia</h2>
+  <div class="message">
+    [Aquí escribirás con tus propias palabras cómo comenzó nuestra historia.]
+  </div>
+  <div class="divider">♡ ♡ ♡</div>
+</section>
+
+<section>
+  <h2>Lo que significas para mí</h2>
+  <div class="message">
+    [Aquí escribirás todo aquello que quieres que ella sepa sobre lo que significa para ti.]
+  </div>
+</section>
+
+<section>
+  <h2>Un mensaje especial</h2>
+  <div class="message">
+    [Aquí podrás escribir un mensaje que salga directamente de tu corazón.]
+    <br>
+    <button onclick="mostrarSecreto()">Hay algo más...</button>
+    <div id="secret">
+      [Aquí esconderás tu mensaje sorpresa.]
+    </div>
+  </div>
+</section>
+
+<footer>
+  Hecho con amor, solamente para ti. ♥
+</footer>
+
+<script>
+function mostrarSecreto() {
+  const secreto = document.getElementById("secret");
+  secreto.style.display = "block";
+}
+
+function crearCorazon() {
+  const heart = document.createElement("div");
+  heart.className = "floating-heart";
+  heart.innerHTML = "♥";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (12 + Math.random() * 20) + "px";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(crearCorazon, 900);
+</script>
+
+</body>
+</html>
